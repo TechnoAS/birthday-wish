@@ -51,7 +51,7 @@ export default function Hero() {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.5, duration: 1 }}
                 >
-                    March 23, 2026
+                    March 3, 2026
                 </motion.p>
                 <motion.h1
                     className={styles.title}
