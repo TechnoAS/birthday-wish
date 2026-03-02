@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./MidnightSurprise.module.css";
 import { Sparkles, Heart } from "lucide-react";
+import confetti from "canvas-confetti";
 
 export default function MidnightSurprise({ children }: { children: React.ReactNode }) {
     const [showSurprise, setShowSurprise] = useState(false);
@@ -20,14 +21,45 @@ export default function MidnightSurprise({ children }: { children: React.ReactNo
             const now = new Date();
             // Target: March 23, any year, at exactly 00:00 (midnight)
             const isBirthdayMonth = now.getMonth() === 2; // 0-indexed, so 2 is March
-            const isBirthdayDay = now.getDate() === 23;
-            const isBirthdayHour = now.getHours() === 0;
+            const isBirthdayDay = now.getDate() === 3;
+            const isBirthdayHour = now.getHours() === 1;
 
             // If it's anytime on her birthday, and she hasn't seen it yet, show it!
             // You can also make this extremely strict by adding: && now.getMinutes() === 0
             if (isBirthdayMonth && isBirthdayDay && !hasSeenSurprise) {
                 setShowSurprise(true);
+                triggerCrackers();
             }
+        };
+
+        const triggerCrackers = () => {
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 10002 };
+
+            const randomInRange = (min: number, max: number) => Math.random() * (max - min) + min;
+
+            const interval: any = setInterval(function () {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+
+                // Blast from two sides
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+                });
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+                });
+            }, 250);
         };
 
         // Check immediately on load
@@ -95,8 +127,11 @@ export default function MidnightSurprise({ children }: { children: React.ReactNo
                             </motion.div>
 
                             <h2 className={styles.title}>Happy Birthday, My Love!</h2>
+                            <div className={styles.bouquetContainer}>
+                                <span className={styles.bouquet}>💐</span>
+                            </div>
                             <p className={styles.message}>
-                                It is officially March 23rd! The world became a far more beautiful place exactly 23 years ago.
+                                It is officially March 3rd! The world became a far more beautiful place exactly 23 years ago.
                                 Wishing you the most magical, romantic, and unforgettable birthday ever.
                             </p>
                             <p className={styles.signature}>- Yours</p>
