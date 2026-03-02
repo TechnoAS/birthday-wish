@@ -1,0 +1,104 @@
+/* src/components/AgeCounter.module.css */
+.counterSection {
+    padding: 6rem 2rem;
+    background-color: var(--color-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.counterSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+}
+
+.title {
+    color: var(--color-primary);
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    font-family: var(--font-heading);
+}
+
+.counterGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.timeBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    padding: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.timeBox:hover {
+    transform: translateY(-5px);
+}
+
+.value {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.unit {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .counterSection {
+        padding: 4rem 1.5rem;
+    }
+
+    .title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .counterGrid {
+        gap: 1rem;
+    }
+
+    .timeBox {
+        width: 90px;
+        height: 90px;
+    }
+
+    .value {
+        font-size: 1.8rem;
+    }
+
+    .unit {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+}

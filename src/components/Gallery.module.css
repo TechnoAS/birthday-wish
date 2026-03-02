@@ -1,0 +1,120 @@
+/* src/components/Gallery.module.css */
+.gallerySection {
+    padding: 8rem 2rem;
+    background-color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.title {
+    font-size: 3rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text);
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.frameContainer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 6rem;
+}
+
+.photoFrame {
+    padding: 1.5rem;
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    max-width: 600px;
+    width: 100%;
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3/4;
+    /* Better ratio for portrait shots */
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    background-color: #f7f7f7;
+}
+
+.image {
+    object-fit: cover;
+    object-position: top center;
+    /* Focus on face rather than cropping middle */
+    transition: transform 0.5s ease;
+}
+
+.photoFrame:hover .image {
+    transform: scale(1.03);
+}
+
+.caption {
+    text-align: center;
+}
+
+.caption h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+}
+
+.caption p {
+    font-size: 0.95rem;
+    color: var(--color-accent);
+}
+
+.letterSection {
+    max-width: 700px;
+    text-align: center;
+    margin: 0 auto;
+    padding: 3rem;
+    background-color: var(--color-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(201, 122, 126, 0.1);
+}
+
+.letterText {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    font-family: var(--font-heading);
+    color: var(--color-text);
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.2rem;
+    }
+
+    .gallerySection {
+        padding: 4rem 1.5rem;
+    }
+
+    .photoFrame {
+        padding: 1rem;
+    }
+
+    .letterSection {
+        padding: 2rem 1.5rem;
+    }
+
+    .letterText {
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,98 @@
+/* src/components/MidnightSurprise.module.css */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 240, 245, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.sparkle {
+    position: absolute;
+    z-index: 10000;
+    opacity: 0.7;
+}
+
+.card {
+    position: relative;
+    z-index: 10001;
+    max-width: 600px;
+    width: 90%;
+    padding: 4rem 3rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(201, 122, 126, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.heartContainer {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.title {
+    color: var(--color-primary);
+    font-size: 3rem;
+    font-family: var(--font-heading);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.message {
+    color: var(--color-text);
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.signature {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--color-accent);
+    font-style: italic;
+    margin-bottom: 3rem;
+}
+
+.closeBtn {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(201, 122, 126, 0.4);
+}
+
+.closeBtn:hover {
+    background-color: #b8696d;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(201, 122, 126, 0.6);
+}
+
+@media (max-width: 768px) {
+    .card {
+        padding: 3rem 1.5rem;
+    }
+
+    .title {
+        font-size: 2.2rem;
+    }
+
+    .message {
+        font-size: 1.05rem;
+    }
+}
