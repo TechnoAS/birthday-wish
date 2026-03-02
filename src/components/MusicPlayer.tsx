@@ -16,8 +16,18 @@ export default function MusicPlayer() {
                 playPromise.then(() => {
                     setIsPlaying(true);
                 }).catch(() => {
-                    // Auto-play was prevented by browser settings (very common)
-                    setIsPlaying(false);
+                    // Auto-play was prevented by browser settings.
+                    // Listen for the first user interaction anywhere on the document to start the music.
+                    const handleFirstInteraction = () => {
+                        if (audioRef.current) {
+                            audioRef.current.play().then(() => setIsPlaying(true));
+                        }
+                        document.removeEventListener('click', handleFirstInteraction);
+                        document.removeEventListener('touchstart', handleFirstInteraction);
+                    };
+
+                    document.addEventListener('click', handleFirstInteraction);
+                    document.addEventListener('touchstart', handleFirstInteraction);
                 });
             }
         }
